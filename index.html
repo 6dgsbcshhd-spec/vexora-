@@ -81,7 +81,7 @@ nav svg{transition:transform .25s}
 .row:active{transform:scale(.985);background:var(--in)}
 .t{flex:1;min-width:0}
 .t small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mu);font-size:13px;margin-top:2px}
-.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--ac),#8B5CF6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;overflow:visible;position:relative;user-select:none;transition:box-shadow .25s}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--ac),#8B5CF6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;overflow:visible;position:relative;user-select:none}
 .row-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .row-name{font-weight:800;font-size:15px}
 .badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:.2px;white-space:nowrap}
@@ -199,6 +199,9 @@ const DEV_PHONE='+888888',DEV_PASS='amakgjhbei&^';
 const OWNER_PHONE='+00000',OWNER_PASS='makbduu7';
 const DB_K='nova_db_v4',SESS_K='nova_sess_v4',TH_K='nova_th_v4';
 
+/* Телефоны тестовых пользователей из прошлой версии — удаляем при загрузке */
+const DEMO_PHONES=['+79000000011','+79000000022','+79000000033','+79000000044','+79000000055','+79000000066','+79000000077','+79000000088','+79000000099','+79000000111','+79000000122','+79000000133'];
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>Date.now();
@@ -211,7 +214,6 @@ function fmtNum(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
 let toastT;
 function toast(m){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el);}el.textContent=m;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2100);}
 
-/* ================= Каталоги ================= */
 const GIFTS=[
   {id:'rose',name:'Роза',sym:'🌹',price:15,c1:'#FF6B9D',c2:'#C2185B'},
   {id:'heart',name:'Сердце',sym:'💖',price:30,c1:'#FF5C8A',c2:'#AD1457'},
@@ -229,14 +231,12 @@ const GIFTS=[
   {id:'planet',name:'Планета',sym:'🪐',price:2500,c1:'#FFAB91',c2:'#6A1B9A'},
   {id:'trophy',name:'Трофей',sym:'🏆',price:5000,c1:'#FFD700',c2:'#8B6914'}
 ];
-
 const RARITY={
   common:{name:'Обычный',color:'#9CA3AF',bg:'linear-gradient(135deg,#9CA3AF,#6B7280)'},
   rare:{name:'Редкий',color:'#3B82F6',bg:'linear-gradient(135deg,#3B82F6,#1D4ED8)'},
   epic:{name:'Эпический',color:'#A855F7',bg:'linear-gradient(135deg,#A855F7,#7E22CE)'},
   legendary:{name:'Легендарный',color:'#F59E0B',bg:'linear-gradient(135deg,#F59E0B,#B45309)'}
 };
-
 const NFTS=[
   {id:'nft_star',name:'Звезда',sym:'⭐',rarity:'common',price:800},
   {id:'nft_heart',name:'Сердце',sym:'💖',rarity:'common',price:1000},
@@ -251,7 +251,6 @@ const NFTS=[
   {id:'nft_phoenix',name:'Феникс',sym:'🦅',rarity:'legendary',price:20000},
   {id:'nft_galaxy',name:'Галактика',sym:'🌌',rarity:'legendary',price:25000}
 ];
-
 const PHONE_SHOP=[
   {num:'+111111',p:50000},{num:'+222222',p:45000},{num:'+333333',p:40000},
   {num:'+444444',p:35000},{num:'+555555',p:30000},{num:'+666666',p:25000},
@@ -259,7 +258,6 @@ const PHONE_SHOP=[
   {num:'+123456',p:10000},{num:'+654321',p:10000},{num:'+000001',p:8000},
   {num:'+000123',p:5000},{num:'+000777',p:6000},{num:'+000999',p:7000}
 ];
-
 const USERNAME_SHOP=[
   {u:'nova',p:5000},{u:'admin',p:10000},{u:'boss',p:8000},
   {u:'chat',p:3000},{u:'love',p:2500},{u:'pro',p:2000},
@@ -268,16 +266,13 @@ const USERNAME_SHOP=[
   {u:'fox',p:1200},{u:'wolf',p:2200},{u:'lion',p:4500},
   {u:'ghost',p:2000},{u:'ninja',p:3500},{u:'kingdom',p:9000}
 ];
-
 const PREM_PLANS=[
   {id:'1m',name:'1 месяц',days:30,price:200},
   {id:'3m',name:'3 месяца',days:90,price:500,note:'выгода 17%',best:false},
   {id:'12m',name:'12 месяцев',days:365,price:1500,note:'выгода 37%',best:true}
 ];
-
 const TOPUP=[100,300,500,1000,3000,10000];
 
-/* ================= Логотип ================= */
 let logoSeq=0;
 function novaLogo(s){const id='ng'+(++logoSeq);return `<svg width="${s}" height="${s}" viewBox="0 0 180 180"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M50 60 Q50 48 62 48 L118 48 Q130 48 130 60 L130 110 Q130 122 118 122 L92 122 L74 138 L74 122 L62 122 Q50 122 50 110 Z" fill="#fff"/><path d="M90 62 Q92 82 112 84 Q92 86 90 106 Q88 86 68 84 Q88 82 90 62 Z" fill="url(#${id})"/></svg>`;}
 
@@ -318,9 +313,8 @@ function ic(n,s=20){
   const fill=(n==='send'||n==='star'||n==='diamond')?'fill="currentColor" stroke="none"':'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
   return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" ${fill}>${IC[n]||''}</svg>`;
 }
-function premStar(){return `<svg class="prem-star" viewBox="0 0 24 24"><defs><linearGradient id="ps${Math.random().toString(36).slice(2,6)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD700"/><stop offset="1" stop-color="#FF8C00"/></linearGradient></defs><path fill="#F59E0B" d="M12 2l2.5 7.5H22l-6 4.5 2.5 7.5L12 17l-6.5 4.5L8 14 2 9.5h7.5z"/></svg>`;}
+function premStar(){return `<svg class="prem-star" viewBox="0 0 24 24"><path fill="#F59E0B" d="M12 2l2.5 7.5H22l-6 4.5 2.5 7.5L12 17l-6.5 4.5L8 14 2 9.5h7.5z"/></svg>`;}
 
-/* ================= DB ================= */
 function seed(){
   const t=now();
   return{
@@ -337,8 +331,7 @@ function seed(){
     chats:{},
     soldUsernames:[],
     soldNumbers:[],
-    topupRequests:[],
-    demoAdded:false
+    topupRequests:[]
   };
 }
 function loadDB(){try{const r=localStorage.getItem(DB_K);if(r)return JSON.parse(r);}catch(e){}const d=seed();localStorage.setItem(DB_K,JSON.stringify(d));return d;}
@@ -371,40 +364,25 @@ function migrate(){
   if(!DB.soldUsernames){DB.soldUsernames=[];ch=true;}
   if(!DB.soldNumbers){DB.soldNumbers=[];ch=true;}
   if(!DB.topupRequests){DB.topupRequests=[];ch=true;}
-  if(DB.demoAdded===undefined){DB.demoAdded=false;ch=true;}
   if(ch)saveDB();
 }
 
-/* Добавить демо-юзеров один раз */
-function ensureDemoUsers(){
-  if(DB.demoAdded)return;
-  const demo=[
-    {n:'Мария',ph:'+79000000011',hue:330,bio:'Дизайнер'},
-    {n:'Артём',ph:'+79000000022',hue:200,bio:'Разработчик игр'},
-    {n:'София',ph:'+79000000033',hue:150,bio:'Фотограф'},
-    {n:'Даниил',ph:'+79000000044',hue:30,bio:'Музыкант'},
-    {n:'Анна',ph:'+79000000055',hue:280,bio:'Художник'},
-    {n:'Максим',ph:'+79000000066',hue:10,bio:'Спортсмен'},
-    {n:'Елена',ph:'+79000000077',hue:180,bio:'Писатель'},
-    {n:'Игорь',ph:'+79000000088',hue:100,bio:'Инженер'},
-    {n:'Ольга',ph:'+79000000099',hue:320,bio:'Маркетолог'},
-    {n:'Никита',ph:'+79000000111',hue:50,bio:'Студент'},
-    {n:'Виктория',ph:'+79000000122',hue:240,bio:'Врач'},
-    {n:'Кирилл',ph:'+79000000133',hue:160,bio:'Фотограф'}
-  ];
-  demo.forEach(d=>{
-    if(!DB.users.find(u=>u.phone===d.ph)){
-      DB.users.push({
-        id:uid('u'),phone:d.ph,password:'123456',name:d.n,username:autoUsername(d.n),
-        role:'user',supreme:false,status:'active',bio:d.bio,hue:d.hue,
-        premium:false,premiumUntil:0,wallet:Math.floor(Math.random()*500),
-        gifts:[],nfts:[],equippedNft:null,transactions:[],
-        settings:{notifications:true,sound:true},createdAt:now()
-      });
-    }
-  });
-  DB.demoAdded=true;
-  saveDB();
+/* Удаляем тестовых пользователей из базы */
+function removeDemoUsers(){
+  const before=DB.users.length;
+  DB.users=DB.users.filter(u=>!DEMO_PHONES.includes(u.phone));
+  if(DB.users.length!==before){
+    // также чистим чаты от этих пользователей
+    const demoIds=new Set();
+    DB.users.forEach(u=>{}); // no-op
+    DEMO_PHONES.forEach(p=>{const u=DB.users.find(x=>x.phone===p);if(u)demoIds.add(u.id);});
+    // Удаляем чаты, где участники — удалённые юзеры
+    Object.keys(DB.chats).forEach(k=>{
+      const [a,b]=k.split('|');
+      if(!DB.users.find(u=>u.id===a)||!DB.users.find(u=>u.id===b)){delete DB.chats[k];}
+    });
+    saveDB();
+  }
 }
 
 function ensureSpecials(){
@@ -444,14 +422,12 @@ function canMod(a,t){
 }
 const ST={active:'Активен',frozen:'Заморожен',banned:'Забанен',blocked:'Заблокирован'};
 const roleName=u=>u.role==='dev'?'Разработчик':u.role==='admin'?'Администратор':'Пользователь';
-
 function isPrem(u){
   if(!u||!u.premium)return false;
   if(u.premiumUntil===null)return true;
   if(u.premiumUntil===0)return false;
   return u.premiumUntil>now();
 }
-
 function badges(u){
   let s='';
   if(u.supreme)return s;
@@ -595,7 +571,7 @@ function chatListHTML(){
   let users=DB.users.filter(u=>u.id!==me.id);
   if(q)users=users.filter(u=>u.name.toLowerCase().includes(q)||(u.username||'').includes(q)||u.phone.includes(q));
   users.sort((a,b)=>{const la=lastMsg(me.id,a.id),lb=lastMsg(me.id,b.id);return (lb?lb.ts:0)-(la?la.ts:0);});
-  if(!users.length)return '<div class="empty">Пока никого нет.</div>';
+  if(!users.length)return '<div class="empty">Пока никого нет. Позовите друзей в NOVA!</div>';
   return users.map(u=>{
     const lm=lastMsg(me.id,u.id);
     const chip=u.status!=='active'?`<span class="chip ${u.status}">${ST[u.status]}</span>`:'';
@@ -635,12 +611,10 @@ function viewChat(){
   if(!u){state.screen='chats';return viewShell();}
   const arr=DB.chats[key(me.id,u.id)]||[];
   const frozen=me.status==='frozen';
-
   let ban='';
   if(frozen)ban+=`<div class="banner">${ic('snow',14)} Ваш аккаунт заморожен</div>`;
   if(u.status==='banned'||u.status==='blocked')ban+=`<div class="banner bad">${ic('ban',14)} Собеседник заблокирован</div>`;
   else if(u.status==='frozen')ban+=`<div class="banner">${ic('snow',14)} Собеседник заморожен</div>`;
-
   return `<div style="flex:1;display:flex;flex-direction:column;min-height:0">
     <header class="hdr">
       <button class="icon-btn" data-act="back">${ic('back',20)}</button>
@@ -670,7 +644,6 @@ function viewChat(){
   </div>`;
 }
 
-/* ============ MARKET ============ */
 function viewMarket(){
   const tabs=[
     {id:'gifts',l:'Подарки'},
@@ -696,7 +669,6 @@ function viewMarket(){
   else if(state.marketTab==='premium')content+=marketPremium();
   return content;
 }
-
 function marketGifts(){
   return `<div class="set-sub" style="margin-bottom:12px">Выберите подарок — затем получателя</div>
     <div class="gift-grid">${GIFTS.map(g=>{
@@ -709,7 +681,6 @@ function marketGifts(){
     }).join('')}</div>
     ${isPrem(me)?'<div style="text-align:center;color:var(--mu);font-size:12px">Скидка Premium −20%</div>':''}`;
 }
-
 function marketNft(){
   let html=`<div class="set-sub" style="margin-bottom:12px">NFT-скины · надеваются на аватар</div>`;
   html+=`<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">`;
@@ -732,7 +703,6 @@ function marketNft(){
   html+='</div>';
   return html;
 }
-
 function marketUsernames(){
   const avail=USERNAME_SHOP.filter(x=>!DB.soldUsernames.includes(x.u));
   if(!avail.length)return '<div class="empty">Все юзернеймы проданы</div>';
@@ -742,7 +712,6 @@ function marketUsernames(){
     <button class="un-buy" data-act="buy-username" data-u="${x.u}">Купить</button>
   </div>`).join('');
 }
-
 function marketNumbers(){
   const avail=PHONE_SHOP.filter(x=>!DB.soldNumbers.includes(x.num));
   if(!avail.length)return '<div class="empty">Все номера проданы</div>';
@@ -752,7 +721,6 @@ function marketNumbers(){
     <button class="un-buy" data-act="buy-phone" data-num="${x.num}">Купить</button>
   </div>`).join('');
 }
-
 function marketPremium(){
   if(isPrem(me)){
     return `<div class="prem-card">
@@ -760,16 +728,16 @@ function marketPremium(){
       <p>${me.premiumUntil?`До ${fmtDate(me.premiumUntil)}`:'Навсегда'}</p>
     </div>
     <div class="card" style="margin-top:14px">
-      <div class="set-name" style="margin-bottom:10px">Ваши привилегии</div>
+      <div class="set-name" style="margin-bottom:10px">Привилегии</div>
       <div class="kv first"><span>${ic('star',14)} Бейдж Premium</span><b>Вкл</b></div>
-      <div class="kv"><span>${ic('user',14)} Длинное био</span><b>500 символов</b></div>
+      <div class="kv"><span>${ic('user',14)} Длинное био</span><b>500</b></div>
       <div class="kv"><span>${ic('gift',14)} Скидка на подарки</span><b>−20%</b></div>
       <div class="kv last"><span>${ic('wallet',14)} Бонус пополнения</span><b>+10%</b></div>
     </div>`;
   }
   return `<div class="prem-card">
     <h3>${ic('star',22)} NOVA Premium</h3>
-    <p>Особый статус и бонусы во всём приложении</p>
+    <p>Особый статус и бонусы</p>
   </div>
   <div class="prem-plans" style="margin-top:14px">
     ${PREM_PLANS.map(p=>`
@@ -785,13 +753,12 @@ function marketPremium(){
   <div class="card" style="margin-top:16px">
     <div class="set-name" style="margin-bottom:10px">Что даёт Premium</div>
     <div class="kv first"><span>${ic('star',14)} Бейдж Premium</span><b>✓</b></div>
-    <div class="kv"><span>${ic('user',14)} Длинное био</span><b>500 символов</b></div>
+    <div class="kv"><span>${ic('user',14)} Длинное био</span><b>500</b></div>
     <div class="kv"><span>${ic('gift',14)} Скидка на подарки</span><b>−20%</b></div>
     <div class="kv last"><span>${ic('wallet',14)} Бонус пополнения</span><b>+10%</b></div>
   </div>`;
 }
 
-/* ============ SETTINGS ============ */
 function viewSettings(){
   if(state.setPage)return viewSettingsSub();
   return `
@@ -804,23 +771,19 @@ function viewSettings(){
       </div>
       ${ic('chev',18)}
     </div>
-
     <div class="set-sec">Аккаунт</div>
     ${setItem('premium','Premium',isPrem(me)?'Активен':'Улучшите аккаунт','#F59E0B','star')}
     ${setItem('gifts','Подарки',me.gifts.length?`${me.gifts.length} шт.`:'Нет подарков','#EC4899','gift')}
     ${setItem('nfts','NFT-коллекция',me.nfts.length?`${me.nfts.length} шт.`:'Пусто','#A855F7','diamond')}
     ${setItem('wallet','Кошелёк',`${fmtNum(me.wallet)} ₡`,'#10B981','wallet')}
-
     <div class="set-sec">Настройки</div>
     ${setItem('profile','Профиль','Имя, @юзернейм, био','#6366F1','user')}
     ${setItem('privacy','Приватность','Кто видит профиль','#3B82F6','lock')}
     ${setItem('notifications','Уведомления',me.settings.notifications?'Включены':'Выключены','#F97316','bell')}
     ${setItem('appearance','Оформление',state.theme==='dark'?'Тёмная тема':'Светлая тема','#06B6D4','palette')}
     ${setItem('data','Данные и память','Очистка кэша','#8B5CF6','db')}
-
     <div class="set-sec">Информация</div>
     ${setItem('about','О приложении',APP+' v4.0','#6B7280','info')}
-    
     <div style="height:8px"></div>
     <button class="btn danger" data-act="logout" style="display:flex;align-items:center;justify-content:center;gap:8px">${ic('logout',16)} Выйти из аккаунта</button>
   `;
@@ -835,7 +798,6 @@ function setItem(page,name,sub,color,icon){
     ${ic('chev',16)}
   </div>`;
 }
-
 function viewSettingsSub(){
   const p=state.setPage;
   if(p==='profile')return setProfile();
@@ -856,7 +818,6 @@ function subHeader(title){
     <h2 style="margin:0;font-size:22px;font-weight:900">${title}</h2>
   </div>`;
 }
-
 function setProfile(){
   return `${subHeader('Профиль')}
     <div style="text-align:center;margin-bottom:20px">${avatar(me,90)}</div>
@@ -869,13 +830,12 @@ function setProfile(){
     </div>
     <label class="lbl">О себе</label>
     <input id="pB" value="${esc(me.bio||'')}" maxlength="${isPrem(me)?500:120}" placeholder="Расскажите о себе">
-    <div style="font-size:11px;color:var(--mu);margin:-6px 4px 10px">${isPrem(me)?'Premium: до 500 символов':'До 120 символов · Premium до 500'}</div>
+    <div style="font-size:11px;color:var(--mu);margin:-6px 4px 10px">${isPrem(me)?'Premium: до 500 символов':'До 120 символов'}</div>
     <label class="lbl">Телефон</label>
     <input value="${esc(me.phone)}" disabled style="opacity:.6">
     <button class="btn" data-act="save-profile" style="margin-top:8px">Сохранить</button>
   `;
 }
-
 function setPremium(){
   if(isPrem(me)){
     return `${subHeader('Premium')}
@@ -910,13 +870,12 @@ function setPremium(){
     <div style="text-align:center;color:var(--mu);font-size:12px;margin-top:16px">Баланс: ${fmtNum(me.wallet)} ₡</div>
   `;
 }
-
 function setGifts(){
   return `${subHeader('Подарки')}
     <div class="set-sub" style="margin-bottom:12px">Коллекция · ${me.gifts.length} шт.</div>
     ${me.gifts.length?`
       <div class="gift-grid">
-        ${me.gifts.map((g,i)=>{
+        ${me.gifts.map(g=>{
           const def=GIFTS.find(x=>x.id===g.giftId);
           if(!def)return '';
           return `<div class="gift-cell" style="background:linear-gradient(135deg,${def.c1},${def.c2})">
@@ -931,7 +890,6 @@ function setGifts(){
     </div>
   `;
 }
-
 function setNfts(){
   return `${subHeader('NFT-коллекция')}
     <div class="set-sub" style="margin-bottom:12px">Скины · ${(me.nfts||[]).length} шт.</div>
@@ -958,7 +916,6 @@ function setNfts(){
     </div>
   `;
 }
-
 function setWallet(){
   return `${subHeader('Кошелёк')}
     <div class="wallet-hero">
@@ -983,7 +940,6 @@ function setWallet(){
     }).join('')||'<div class="empty">Заявок нет</div>'}
   `;
 }
-
 function setPrivacy(){
   return `${subHeader('Приватность')}
     <div class="kv first"><span>Кто видит профиль</span><b>Все</b></div>
@@ -991,7 +947,6 @@ function setPrivacy(){
     <div class="kv last"><span>Показывать номер</span><b>Только контакты</b></div>
   `;
 }
-
 function setNotifications(){
   const n=me.settings.notifications, s=me.settings.sound;
   return `${subHeader('Уведомления')}
@@ -1003,7 +958,6 @@ function setNotifications(){
     </div>
   `;
 }
-
 function setAppearance(){
   return `${subHeader('Оформление')}
     <div class="kv first" style="cursor:pointer" data-act="theme">
@@ -1012,7 +966,6 @@ function setAppearance(){
     <div class="kv last"><span>${ic('star',14)} Premium-цвет</span><b>${isPrem(me)?'Доступен':'Premium'}</b></div>
   `;
 }
-
 function setData(){
   return `${subHeader('Данные')}
     <div class="kv first"><span>Размер кэша</span><b>≈ ${(JSON.stringify(DB).length/1024).toFixed(1)} КБ</b></div>
@@ -1022,7 +975,6 @@ function setData(){
     </div>
   `;
 }
-
 function setAbout(){
   return `${subHeader('О приложении')}
     <div style="text-align:center;margin-bottom:20px">
@@ -1038,7 +990,6 @@ function setAbout(){
   `;
 }
 
-/* ============ ADMIN ============ */
 function viewAdmin(){
   const pending=DB.topupRequests.filter(r=>r.status==='pending').length;
   const tabs=[
@@ -1055,7 +1006,6 @@ function viewAdmin(){
     </div>
     ${content}`;
 }
-
 function viewAdminUsers(){
   const us=[...DB.users].sort((a,b)=>(b.supreme?1:0)-(a.supreme?1:0)||(b.role==='dev'?1:0)-(a.role==='dev'?1:0));
   return us.map(adminRow).join('');
@@ -1083,11 +1033,9 @@ function adminRow(u){
     </div>
   </div>`;
 }
-
 function viewAdminRequests(){
   const pending=DB.topupRequests.filter(r=>r.status==='pending').sort((a,b)=>b.ts-a.ts);
   const recent=DB.topupRequests.filter(r=>r.status!=='pending').sort((a,b)=>(b.reviewedAt||0)-(a.reviewedAt||0)).slice(0,15);
-
   let html='';
   html+=`<div class="set-sec" style="margin-top:0">Ожидают (${pending.length})</div>`;
   if(!pending.length){
@@ -1122,7 +1070,6 @@ function viewAdminRequests(){
   return html;
 }
 
-/* ============ ACTIONS ============ */
 function doLogin(){
   const p=normPhone($('#lP').value),s=$('#lS').value;
   if(!p)return toast('Введите номер телефона');
@@ -1134,21 +1081,18 @@ function doLogin(){
   state.screen='chats';state.tab='chats';
   render();toast('Добро пожаловать, '+u.name);
 }
-
 function doRegister(){
   const name=$('#rN').value.trim();
   const usernameIn=$('#rU').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
   const phone=normPhone($('#rP').value);
   const pass=$('#rS').value;
   const code=$('#rC').value.trim().toUpperCase();
-
   if(!name)return toast('Введите имя');
   if(phone.length<5)return toast('Некорректный номер');
   if(pass.length<4)return toast('Пароль слишком короткий');
   if(code!==capCode){capCode=genCap();const cv=document.getElementById('cap');if(cv)drawCap(cv,capCode);const ci=document.getElementById('rC');if(ci)ci.value='';return toast('Неверная капча');}
   if(DB.users.some(u=>u.phone===phone))return toast('Номер уже зарегистрирован');
   if(usernameIn&&DB.users.some(u=>u.username===usernameIn))return toast('Юзернейм занят');
-
   const uname=usernameIn||autoUsername(name);
   const u={
     id:uid('u'),phone,password:pass,name,username:uname,
@@ -1163,7 +1107,6 @@ function doRegister(){
   state.screen='chats';state.tab='chats';
   render();toast('Аккаунт создан · @'+uname);
 }
-
 function sendPayload(payload){
   if(me.status==='frozen'){toast('Аккаунт заморожен');return;}
   const k=key(me.id,state.chatWith);
@@ -1171,7 +1114,6 @@ function sendPayload(payload){
   DB.chats[k].push({id:uid('m'),from:me.id,ts:now(),...payload});
   saveDB();render();
 }
-
 function doSend(){
   const inp=document.getElementById('msgInput');
   if(!inp)return;
@@ -1181,7 +1123,6 @@ function doSend(){
   inp.value='';
   const el=document.getElementById('msgInput');if(el&&!el.disabled)el.focus();
 }
-
 function pickFile(kind){
   const inp=document.createElement('input');
   inp.type='file';
@@ -1189,20 +1130,17 @@ function pickFile(kind){
   inp.onchange=()=>{
     const f=inp.files[0];if(!f)return;
     const maxSize=kind==='video'?3*1024*1024:2*1024*1024;
-    if(f.size>maxSize){toast(`Файл слишком большой`);return;}
+    if(f.size>maxSize){toast('Файл слишком большой');return;}
     const r=new FileReader();
     r.onload=()=>sendPayload({type:kind,media:r.result});
     r.readAsDataURL(f);
   };
   inp.click();
 }
-
-/* ---- Gift pickers ---- */
 function openGiftPicker(toId){
   const hasUser=!!DB.users.find(u=>u.id===toId);
   const d=document.createElement('div');
-  d.id='giftOverlay';
-  d.className='modal-ov';
+  d.id='giftOverlay';d.className='modal-ov';
   d.innerHTML=`<div class="modal-body">
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
       <h3 style="margin:0;font-size:18px;font-weight:900;flex:1">Подарок для ${hasUser?esc(DB.users.find(u=>u.id===toId).name):'друга'}</h3>
@@ -1223,22 +1161,17 @@ function openGiftPicker(toId){
   d.addEventListener('click',e=>{
     if(e.target===d||e.target.closest('[data-gift-close]')){d.remove();return;}
     const cell=e.target.closest('[data-gift-id]');
-    if(cell){
-      d.remove();
-      sendGift(cell.dataset.giftId,toId,+cell.dataset.price);
-    }
+    if(cell){d.remove();sendGift(cell.dataset.giftId,toId,+cell.dataset.price);}
   });
   document.body.appendChild(d);
 }
-
 function buyGiftFlow(giftId){
   const g=GIFTS.find(x=>x.id===giftId);
   if(!g)return;
   const price=isPrem(me)?Math.round(g.price*.8):g.price;
   const recipients=DB.users.filter(u=>u.id!==me.id);
   const d=document.createElement('div');
-  d.id='giftOverlay';
-  d.className='modal-ov';
+  d.id='giftOverlay';d.className='modal-ov';
   d.innerHTML=`<div class="modal-body">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
       <div style="width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,${g.c1},${g.c2});display:flex;align-items:center;justify-content:center;font-size:30px">${g.sym}</div>
@@ -1261,14 +1194,10 @@ function buyGiftFlow(giftId){
   d.addEventListener('click',e=>{
     if(e.target===d||e.target.closest('[data-gift-close]')){d.remove();return;}
     const toEl=e.target.closest('[data-gift-to]');
-    if(toEl){
-      d.remove();
-      sendGift(g.id,toEl.dataset.giftTo,price);
-    }
+    if(toEl){d.remove();sendGift(g.id,toEl.dataset.giftTo,price);}
   });
   document.body.appendChild(d);
 }
-
 function sendGift(giftId,toId,price){
   if(!toId||!DB.users.find(u=>u.id===toId)){toast('Получатель не найден');return;}
   if(me.wallet<price){toast('Недостаточно средств · пополните кошелёк');return;}
@@ -1281,15 +1210,11 @@ function sendGift(giftId,toId,price){
     const k=key(me.id,toId);
     DB.chats[k]=DB.chats[k]||[];
     DB.chats[k].push({id:uid('m'),from:me.id,ts:now(),type:'gift',giftId});
-  } else {
-    me.gifts.push({giftId,from:me.id,ts:now()});
   }
   saveDB();
   toast(`Подарок "${g.name}" отправлен`);
   render();
 }
-
-/* ---- NFT ---- */
 function buyNft(id){
   const n=NFTS.find(x=>x.id===id);if(!n)return;
   if((me.nfts||[]).includes(id)){toast('Уже есть');return;}
@@ -1297,66 +1222,23 @@ function buyNft(id){
   me.wallet-=n.price;
   me.nfts.push(id);
   me.transactions.push({id:uid('t'),amount:-n.price,desc:'NFT '+n.name,ts:now()});
-  saveDB();
-  toast(`NFT "${n.name}" куплен`);
-  render();
+  saveDB();toast(`NFT "${n.name}" куплен`);render();
 }
-function equipNft(id){
-  if(!(me.nfts||[]).includes(id))return;
-  me.equippedNft=id;
-  saveDB();
-  toast('Скин надет');
-  render();
-}
-function unequipNft(){
-  me.equippedNft=null;
-  saveDB();
-  toast('Скин снят');
-  render();
-}
-
-/* ---- Topup request ---- */
-function requestTopup(amount){
-  DB.topupRequests.push({
-    id:uid('tr'),
-    userId:me.id,
-    amount,
-    status:'pending',
-    ts:now()
-  });
-  saveDB();
-  toast('Заявка отправлена разработчику');
-  render();
-}
+function equipNft(id){if(!(me.nfts||[]).includes(id))return;me.equippedNft=id;saveDB();toast('Скин надет');render();}
+function unequipNft(){me.equippedNft=null;saveDB();toast('Скин снят');render();}
+function requestTopup(amount){DB.topupRequests.push({id:uid('tr'),userId:me.id,amount,status:'pending',ts:now()});saveDB();toast('Заявка отправлена разработчику');render();}
 function approveRequest(id){
-  const r=DB.topupRequests.find(x=>x.id===id);
-  if(!r||r.status!=='pending')return;
-  r.status='approved';
-  r.reviewedBy=me.id;
-  r.reviewedAt=now();
+  const r=DB.topupRequests.find(x=>x.id===id);if(!r||r.status!=='pending')return;
+  r.status='approved';r.reviewedBy=me.id;r.reviewedAt=now();
   const u=DB.users.find(x=>x.id===r.userId);
-  if(u){
-    const bonus=isPrem(u)?Math.round(r.amount*0.1):0;
-    const total=r.amount+bonus;
-    u.wallet+=total;
-    u.transactions.push({id:uid('t'),amount:total,desc:'Пополнение (одобрено)'+(bonus?' +бонус':''),ts:now()});
-  }
-  saveDB();
-  toast('Заявка одобрена');
-  render();
+  if(u){const bonus=isPrem(u)?Math.round(r.amount*0.1):0;const total=r.amount+bonus;u.wallet+=total;u.transactions.push({id:uid('t'),amount:total,desc:'Пополнение (одобрено)'+(bonus?' +бонус':''),ts:now()});}
+  saveDB();toast('Заявка одобрена');render();
 }
 function rejectRequest(id){
-  const r=DB.topupRequests.find(x=>x.id===id);
-  if(!r||r.status!=='pending')return;
-  r.status='rejected';
-  r.reviewedBy=me.id;
-  r.reviewedAt=now();
-  saveDB();
-  toast('Заявка отклонена');
-  render();
+  const r=DB.topupRequests.find(x=>x.id===id);if(!r||r.status!=='pending')return;
+  r.status='rejected';r.reviewedBy=me.id;r.reviewedAt=now();
+  saveDB();toast('Заявка отклонена');render();
 }
-
-/* ---- Premium ---- */
 function buyPremium(planId){
   const p=PREM_PLANS.find(x=>x.id===planId);if(!p)return;
   if(me.wallet<p.price){toast('Недостаточно средств');return;}
@@ -1365,15 +1247,12 @@ function buyPremium(planId){
   me.premiumUntil=base+p.days*86400000;
   me.premium=true;
   me.transactions.push({id:uid('t'),amount:-p.price,desc:'Premium '+p.name,ts:now()});
-  saveDB();
-  toast(`Premium ${p.name} активирован`);
-  render();
+  saveDB();toast(`Premium ${p.name} активирован`);render();
 }
 function openPremiumGrant(userId){
   const u=DB.users.find(x=>x.id===userId);if(!u)return;
   const d=document.createElement('div');
-  d.className='modal-ov center';
-  d.id='premOverlay';
+  d.className='modal-ov center';d.id='premOverlay';
   d.innerHTML=`<div class="modal-body">
     <h3 style="margin:0 0 4px;font-size:18px;font-weight:900">${ic('star',20)} Premium</h3>
     <div style="color:var(--mu);font-size:13px;margin-bottom:14px">Для ${esc(u.name)}</div>
@@ -1387,39 +1266,23 @@ function openPremiumGrant(userId){
   d.addEventListener('click',e=>{
     if(e.target===d||e.target.closest('[data-prem-cancel]')){d.remove();return;}
     const b=e.target.closest('[data-prem-days]');
-    if(b){
-      const val=b.dataset.premDays;
-      const days=val==='null'?null:+val;
-      grantPremium(userId,days);
-      d.remove();
-    }
+    if(b){const val=b.dataset.premDays;const days=val==='null'?null:+val;grantPremium(userId,days);d.remove();}
   });
   document.body.appendChild(d);
 }
 function grantPremium(userId,days){
   const u=DB.users.find(x=>x.id===userId);if(!u)return;
-  if(days===0){
-    u.premium=false;u.premiumUntil=0;
-    saveDB();render();toast('Premium снят');return;
-  }
+  if(days===0){u.premium=false;u.premiumUntil=0;saveDB();render();toast('Premium снят');return;}
   u.premium=true;
   if(days===null){u.premiumUntil=null;}
-  else{
-    const base=Math.max(u.premiumUntil||0,now());
-    u.premiumUntil=base+days*86400000;
-  }
-  saveDB();render();
-  toast(`Premium выдан: ${days===null?'навсегда':days+' дней'}`);
+  else{const base=Math.max(u.premiumUntil||0,now());u.premiumUntil=base+days*86400000;}
+  saveDB();render();toast(`Premium выдан: ${days===null?'навсегда':days+' дней'}`);
 }
-
-/* ---- Shop ---- */
 function buyUsername(name){
   const item=USERNAME_SHOP.find(x=>x.u===name);if(!item)return;
   if(DB.soldUsernames.includes(name))return toast('Уже продан');
   if(me.wallet<item.p){toast('Недостаточно средств');return;}
-  me.wallet-=item.p;
-  me.username=name;
-  DB.soldUsernames.push(name);
+  me.wallet-=item.p;me.username=name;DB.soldUsernames.push(name);
   me.transactions.push({id:uid('t'),amount:-item.p,desc:'Юзернейм @'+name,ts:now()});
   saveDB();toast('@'+name+' теперь ваш!');render();
 }
@@ -1427,27 +1290,19 @@ function buyPhone(num){
   const item=PHONE_SHOP.find(x=>x.num===num);if(!item)return;
   if(DB.soldNumbers.includes(num))return toast('Уже продан');
   if(me.wallet<item.p){toast('Недостаточно средств');return;}
-  me.wallet-=item.p;
-  me.phone=num;
-  DB.soldNumbers.push(num);
+  me.wallet-=item.p;me.phone=num;DB.soldNumbers.push(num);
   me.transactions.push({id:uid('t'),amount:-item.p,desc:'Номер '+num,ts:now()});
   saveDB();toast('Номер '+num+' теперь ваш!');render();
 }
-
-/* ---- Mod ---- */
 function adminAct(what,id){
   const t=DB.users.find(u=>u.id===id);if(!t)return;
   if(!canMod(me,t))return toast('Недостаточно прав');
-  if(what==='role'){
-    if(t.role==='dev')return toast('Роль разработчика нельзя изменить');
-    t.role=t.role==='admin'?'user':'admin';
-  }
+  if(what==='role'){if(t.role==='dev')return toast('Роль разработчика нельзя изменить');t.role=t.role==='admin'?'user':'admin';}
   if(what==='freeze')t.status=t.status==='frozen'?'active':'frozen';
   if(what==='ban')t.status=t.status==='banned'?'active':'banned';
   if(what==='block')t.status=t.status==='blocked'?'active':'blocked';
   saveDB();render();toast('Готово');
 }
-
 function saveProfile(){
   const n=$('#pN').value.trim();
   const u=$('#pU').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -1456,20 +1311,14 @@ function saveProfile(){
   if(u.length<3)return toast('Юзернейм минимум 3 символа');
   if(u!==me.username&&DB.users.some(x=>x.username===u))return toast('Юзернейм занят');
   me.name=n;me.username=u;me.bio=b;
-  saveDB();toast('Сохранено');
-  state.setPage=null;render();
+  saveDB();toast('Сохранено');state.setPage=null;render();
 }
 
-/* ============ EVENTS ============ */
 document.addEventListener('click',e=>{
-  // overlay close
-  if(e.target.id==='giftOverlay'||e.target.id==='premOverlay'){
-    e.target.remove();return;
-  }
+  if(e.target.id==='giftOverlay'||e.target.id==='premOverlay'){e.target.remove();return;}
   const el=e.target.closest('[data-act]');
   if(!el)return;
   const a=el.dataset.act;
-
   if(a==='theme'){state.theme=state.theme==='dark'?'light':'dark';localStorage.setItem(TH_K,state.theme);document.documentElement.dataset.th=state.theme;render();return;}
   if(a==='auth-tab'){state.authTab=el.dataset.v;if(state.authTab==='reg')capCode=genCap();render();return;}
   if(a==='cap-refresh'){capCode=genCap();const cv=document.getElementById('cap');if(cv)drawCap(cv,capCode);const ci=document.getElementById('rC');if(ci)ci.value='';return;}
@@ -1487,7 +1336,6 @@ document.addEventListener('click',e=>{
   if(a==='buy-gift-flow'){buyGiftFlow(el.dataset.id);return;}
   if(a==='lightbox'){state.lightbox=el.dataset.src;render();return;}
   if(a==='close-lightbox'){state.lightbox=null;render();return;}
-
   if(a==='set-page'){state.setPage=el.dataset.v;render();return;}
   if(a==='set-back'){state.setPage=null;render();return;}
   if(a==='save-profile')return saveProfile();
@@ -1504,10 +1352,7 @@ document.addEventListener('click',e=>{
   if(a==='go-wallet'){state.screen='settings';state.setPage='wallet';render();return;}
   if(a==='set-topup'){state.screen='settings';state.setPage='wallet';render();return;}
   if(a==='toggle-notif'){const k=el.dataset.key;me.settings[k]=!me.settings[k];saveDB();render();return;}
-  if(a==='clear-chats'){
-    if(!confirm('Удалить все чаты?'))return;
-    DB.chats={};saveDB();render();toast('Чаты очищены');return;
-  }
+  if(a==='clear-chats'){if(!confirm('Удалить все чаты?'))return;DB.chats={};saveDB();render();toast('Чаты очищены');return;}
   if(a==='grant-prem'){openPremiumGrant(el.dataset.id);return;}
   if(a==='adm')return adminAct(el.dataset.do,el.dataset.id);
 });
@@ -1519,14 +1364,13 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.id==='msgInput'){e.preventDefault();doSend();}
 });
 
-/* ============ INIT ============ */
 function init(){
   document.documentElement.dataset.th=state.theme;
   document.title=APP;
   DB=loadDB();
   migrate();
+  removeDemoUsers();   /* ← удаляем тестовых пользователей */
   ensureSpecials();
-  ensureDemoUsers();
 
   const sess=loadSess();
   if(sess&&sess.id){
