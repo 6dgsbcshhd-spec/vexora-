@@ -1026,4 +1026,152 @@ function buyPremium(planId){
   if(me.wallet<p.price){toast('Недостаточно средств · пополните кошелёк');return;}
   me.wallet-=p.price;
   const base=Math.max(me.premiumUntil||0,now());
-  me
+  me.premiumUntil=base+p.days*86400000;
+  me.premium=true;
+  me.transactions.push({id:uid('t'),amount:-p.price,desc:'Premium '+p.name,ts:now()});
+  saveDB();
+  toast(`Premium ${p.name} активирован`);
+  render();
+}
+
+function buyUsername(name){
+  const item=USERNAME_SHOP.find(x=>x.u===name);if(!item)return;
+  if(DB.soldUsernames.includes(name))return toast('Уже продан');
+  if(me.wallet<item.p){toast('Недостаточно средств');return;}
+  me.wallet-=item.p;
+  me.username=name;
+  DB.soldUsernames.push(name);
+  me.transactions.push({id:uid('t'),amount:-item.p,desc:'Юзернейм @'+name,ts:now()});
+  saveDB();
+  toast('@'+name+' теперь ваш!');
+  render();
+}
+
+function topup(amount){
+  const bonus=isPrem(me)?Math.round(amount*0.1):0;
+  const total=amount+bonus;
+  me.wallet+=total;
+  me.transactions.push({id:uid('t'),amount:total,desc:'Пополнение'+(bonus?' (+бонус Premium)':''),ts:now()});
+  saveDB();
+  toast(`+${fmtNum(total)} ₡ зачислено`);
+  render();
+}
+
+function adminAct(what,id){
+  const t=DB.users.find(u=>u.id===id);if(!t)return;
+  if(!canMod(me,t))return toast('Недостаточно прав');
+  if(what==='role'){
+    if(t.role==='dev')return toast('Роль разработчика изменить нельзя');
+    t.role=t.role==='admin'?'user':'admin';
+  }
+  if(what==='freeze')t.status=t.status==='frozen'?'active':'frozen';
+  if(what==='ban')t.status=t.status==='banned'?'active':'banned';
+  if(what==='block')t.status=t.status==='blocked'?'active':'blocked';
+  saveDB();render();toast('Готово');
+}
+
+function saveProfile(){
+  const n=$('#pN').value.trim();
+  const u=$('#pU').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  const b=$('#pB').value.trim();
+  if(!n)return toast('Введите имя');
+  if(u.length<3)return toast('Юзернейм минимум 3 символа');
+  if(u!==me.username&&DB.users.some(x=>x.username===u))return toast('Юзернейм занят');
+  me.name=n;me.username=u;me.bio=b;
+  saveDB();
+  toast('Профиль сохранён');
+  state.setPage=null;render();
+}
+
+/* =========================================================
+   EVENTS
+   ========================================================= */
+document.addEventListener('click',e=>{
+  // close gift overlay on backdrop
+  if(e.target.closest('[data-act="close-gift"]')){
+    const ov=e.target.closest('div[style*="position:fixed"][style*="z-index:50"]');
+    if(ov)ov.remove();
+    return;
+  }
+  const el=e.target.closest('[data-act]');
+  if(!el)return;
+  const a=el.dataset.act;
+
+  if(a==='theme'){state.theme=state.theme==='dark'?'light':'dark';localStorage.setItem(TH_K,state.theme);document.documentElement.dataset.th=state.theme;render();return;}
+  if(a==='auth-tab'){state.authTab=el.dataset.v;if(state.authTab==='reg')capCode=genCap();render();return;}
+  if(a==='cap-refresh'){capCode=genCap();const cv=document.getElementById('cap');if(cv)drawCap(cv,capCode);const ci=document.getElementById('rC');if(ci)ci.value='';return;}
+  if(a==='login')return doLogin();
+  if(a==='register')return doRegister();
+  if(a==='tab'){state.screen=el.dataset.v;state.setPage=null;state.attachOpen=false;render();return;}
+  if(a==='open-chat'){state.chatWith=el.dataset.id;state.screen='chat';state.attachOpen=false;render();return;}
+  if(a==='back'){state.screen='chats';state.chatWith=null;state.attachOpen=false;render();return;}
+  if(a==='send')return doSend();
+  if(a==='attach-toggle'){state.attachOpen=!state.attachOpen;render();return;}
+  if(a==='attach'){state.attachOpen=false;pickFile(el.dataset.kind);render();return;}
+  if(a==='open-gift'){state.attachOpen=false;openGiftPicker(el.dataset.to||el.dataset.id||state.chatWith,el.dataset.id);return;}
+  if(a==='close-gift')return;
+  if(a==='send-gift'){sendGift(el.dataset.id,el.dataset.to,+el.dataset.price);return;}
+  if(a==='lightbox'){state.lightbox=el.dataset.src;render();return;}
+  if(a==='close-lightbox'){state.lightbox=null;render();return;}
+
+  if(a==='set-page'){state.setPage=el.dataset.v;render();return;}
+  if(a==='set-back'){state.setPage=null;render();return;}
+  if(a==='save-profile')return saveProfile();
+  if(a==='logout'){me=null;clearSess();state.screen='auth';state.tab='chats';state.chatWith=null;state.search='';state.setPage=null;render();toast('Вы вышли');return;}
+  if(a==='buy-premium')return buyPremium(el.dataset.id);
+  if(a==='buy-username')return buyUsername(el.dataset.u);
+  if(a==='topup')return topup(+el.dataset.amount);
+  if(a==='go-wallet'){state.screen='settings';state.setPage='wallet';render();return;}
+  if(a==='set-topup'){state.screen='settings';state.setPage='wallet';render();return;}
+  if(a==='toggle-notif'){const k=el.dataset.key;me.settings[k]=!me.settings[k];saveDB();render();return;}
+  if(a==='clear-chats'){
+    if(!confirm('Удалить все чаты и сообщения?'))return;
+    DB.chats={};saveDB();render();toast('Чаты очищены');return;
+  }
+  if(a==='gift-detail'){
+    const g=GIFTS.find(x=>x.id===el.dataset.id);
+    const from=DB.users.find(u=>u.id===el.dataset.from);
+    alert(`${g.sym} ${g.name}\n\nОт: ${from?from.name:'?'}\nДата: ${new Date(+el.dataset.ts).toLocaleDateString('ru-RU')}`);
+    return;
+  }
+
+  if(a==='adm')return adminAct(el.dataset.do,el.dataset.id);
+});
+
+document.addEventListener('input',e=>{
+  if(e.target.id==='search'){state.search=e.target.value;const l=document.getElementById('list');if(l)l.innerHTML=chatListHTML();}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='msgInput'){e.preventDefault();doSend();}
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init(){
+  document.documentElement.dataset.th=state.theme;
+  document.title=APP;
+  DB=loadDB();
+  migrate();
+  // ensure dev / owner exist with proper usernames
+  let ch=false;
+  if(!DB.users.find(u=>u.phone===DEV_PHONE)){DB.users.unshift(seed().users[0]);ch=true;}
+  if(!DB.users.find(u=>u.phone===OWNER_PHONE)){DB.users.unshift(seed().users[1]);ch=true;}
+  const dv=DB.users.find(u=>u.phone===DEV_PHONE);if(dv&&!dv.username){dv.username='dev';ch=true;}
+  const ow=DB.users.find(u=>u.phone===OWNER_PHONE);if(ow&&!ow.username){ow.username='owner';ch=true;}
+  if(ch)saveDB();
+
+  const sess=loadSess();
+  if(sess&&sess.id){
+    const u=DB.users.find(x=>x.id===sess.id);
+    if(u&&u.status!=='banned'&&u.status!=='blocked')me=u;
+    else clearSess();
+  }
+  state.screen=me?'chats':'auth';
+  render();
+}
+
+init();
+</script>
+</body>
+</html>
