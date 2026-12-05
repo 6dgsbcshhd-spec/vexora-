@@ -66,7 +66,6 @@ input::placeholder{color:var(--mu)}
 .btn:active{transform:scale(.97);opacity:.9}
 .btn.ghost{background:var(--cd);color:var(--tx);border:1px solid var(--bd)}
 .btn.danger{background:#FF3B30}
-.btn.prem{background:linear-gradient(135deg,#F59E0B,#EF4444);color:#fff}
 
 .cap-row{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
 .cap-row canvas{border-radius:12px;flex:1;min-width:0;height:56px;border:1px solid var(--bd)}
@@ -128,7 +127,6 @@ html[data-th=dark] .badge.prem{color:#FBBF24}
 .attach-opt:active{transform:scale(.95)}
 .attach-opt svg{color:var(--ac)}
 
-/* SETTINGS */
 .set-prof{display:flex;align-items:center;gap:14px;padding:16px;background:var(--cd);border-radius:18px;margin-bottom:16px;cursor:pointer;transition:transform .15s}
 .set-prof:active{transform:scale(.99)}
 .set-prof-info{flex:1;min-width:0}
@@ -142,8 +140,6 @@ html[data-th=dark] .badge.prem{color:#FBBF24}
 .set-t{flex:1;min-width:0}
 .set-name{font-weight:700;font-size:15px}
 .set-sub{font-size:12px;color:var(--mu);margin-top:1px}
-.set-val{font-size:13px;color:var(--mu);font-weight:600}
-.set-chev{color:var(--mu);flex:none}
 .kv{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;background:var(--cd);margin-bottom:2px;font-size:14px;border-radius:10px}
 .kv span{color:var(--mu)}
 .kv b{font-weight:700}
@@ -153,7 +149,6 @@ html[data-th=dark] .badge.prem{color:#FBBF24}
 .card{background:var(--cd);padding:14px;border-radius:16px;margin-bottom:10px}
 .lbl{display:block;font-size:11px;color:var(--mu);font-weight:800;margin-bottom:7px;text-transform:uppercase;letter-spacing:.6px}
 
-/* PREMIUM BANNER */
 .prem-card{padding:16px;border-radius:18px;margin-bottom:10px;background:linear-gradient(135deg,#F59E0B 0%,#EF4444 100%);color:#fff;cursor:pointer;transition:transform .15s;position:relative;overflow:hidden}
 .prem-card:active{transform:scale(.98)}
 .prem-card::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.15)}
@@ -168,7 +163,6 @@ html[data-th=dark] .badge.prem{color:#FBBF24}
 .prem-plan-price{margin-left:auto;font-weight:900;color:#F59E0B;font-size:16px;text-align:right}
 .prem-plan-price small{display:block;font-size:10px;color:var(--mu);font-weight:700}
 
-/* WALLET */
 .wallet-hero{padding:20px;border-radius:20px;background:linear-gradient(135deg,#10B981,#059669);color:#fff;margin-bottom:16px;position:relative;overflow:hidden}
 .wallet-hero::after{content:'';position:absolute;right:-40px;bottom:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.1)}
 .wallet-lbl{font-size:12px;font-weight:700;opacity:.85;letter-spacing:.5px}
@@ -178,7 +172,6 @@ html[data-th=dark] .badge.prem{color:#FBBF24}
 .wallet-actions button{padding:10px 16px;border-radius:12px;border:0;background:rgba(255,255,255,.2);color:#fff;font-weight:700;font-size:13px;backdrop-filter:blur(10px)}
 .wallet-actions button:active{transform:scale(.95)}
 
-/* GIFTS */
 .gift-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .gift-cell{aspect-ratio:1;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:transform .15s;padding:8px}
 .gift-cell:active{transform:scale(.94)}
@@ -187,44 +180,31 @@ html[data-th=dark] .badge.prem{color:#FBBF24}
 .gift-price{font-size:11px;font-weight:900;background:rgba(0,0,0,.25);color:#fff;padding:2px 8px;border-radius:999px}
 .gift-empty{text-align:center;color:var(--mu);padding:30px;font-size:14px}
 
-/* USERNAME SHOP */
 .un-cell{display:flex;align-items:center;gap:12px;padding:12px;background:var(--cd);border-radius:14px;margin-bottom:6px}
 .un-name{font-weight:800;font-size:15px;color:var(--ac);flex:1}
 .un-price{font-weight:900;color:#10B981;font-size:14px}
 .un-buy{padding:8px 14px;border-radius:10px;border:0;background:var(--ac);color:#fff;font-weight:800;font-size:13px}
 .un-buy:disabled{opacity:.4}
 
-/* TOAST */
 #toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);background:#1F2937;color:#fff;padding:11px 20px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* LIGHTBOX */
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;animation:in .3s}
 .lightbox img,.lightbox video{max-width:100%;max-height:100%;border-radius:8px}
 
-/* EMPTY */
 .empty{text-align:center;color:var(--mu);padding:44px 16px;font-size:14px}
 .search{margin-bottom:12px;background:var(--in);border-radius:14px}
 svg{display:inline-block;vertical-align:middle;flex:none}
-
-/* PROFILE VIEW */
-.prof-view{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0}
-.prof-view h2{margin:12px 0 0;font-size:22px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
-.prof-bio{color:var(--mu);font-size:14px;text-align:center;max-width:300px;line-height:1.5}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
-/* =========================================================
-   NOVA
-   ========================================================= */
 const APP='NOVA';
 const DEV_PHONE='+888888',DEV_PASS='amakgjhbei&^';
 const OWNER_PHONE='+00000',OWNER_PASS='makbduu7';
 const DB_K='nova_db_v3',SESS_K='nova_sess_v3',TH_K='nova_th_v3';
 
-/* ---------- utils ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>Date.now();
@@ -237,7 +217,6 @@ function fmtNum(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
 let toastT;
 function toast(m){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el);}el.textContent=m;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2000);}
 
-/* ---------- catalog ---------- */
 const GIFTS=[
   {id:'rose',name:'Роза',sym:'🌹',price:15,c1:'#FF6B9D',c2:'#C2185B'},
   {id:'heart',name:'Сердце',sym:'💖',price:30,c1:'#FF5C8A',c2:'#AD1457'},
@@ -249,22 +228,18 @@ const GIFTS=[
   {id:'castle',name:'Замок',sym:'🏰',price:1000,c1:'#B39DDB',c2:'#4527A0'},
   {id:'fire',name:'Огонь',sym:'🔥',price:200,c1:'#FF7043',c2:'#BF360C'}
 ];
-
 const PREM_PLANS=[
   {id:'1m',name:'1 месяц',days:30,price:200},
   {id:'3m',name:'3 месяца',days:90,price:500,note:'выгода 17%',best:false},
   {id:'12m',name:'12 месяцев',days:365,price:1500,note:'выгода 37%',best:true}
 ];
-
 const TOPUP=[100,300,500,1000,3000,10000];
-
 const USERNAME_SHOP=[
   {u:'nova',p:5000},{u:'admin',p:10000},{u:'boss',p:8000},
   {u:'chat',p:3000},{u:'love',p:2500},{u:'pro',p:2000},
   {u:'star',p:1500},{u:'king',p:7000},{u:'dark',p:1800}
 ];
 
-/* ---------- logos & icons ---------- */
 let logoSeq=0;
 function novaLogo(s){const id='ng'+(++logoSeq);return `<svg width="${s}" height="${s}" viewBox="0 0 180 180"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><path d="M50 60 Q50 48 62 48 L118 48 Q130 48 130 60 L130 110 Q130 122 118 122 L92 122 L74 138 L74 122 L62 122 Q50 122 50 110 Z" fill="#fff"/><path d="M90 62 Q92 82 112 84 Q92 86 90 106 Q88 86 68 84 Q88 82 90 62 Z" fill="url(#${id})"/></svg>`;}
 
@@ -294,7 +269,6 @@ const IC={
   star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
   chev:'<polyline points="9 18 15 12 9 6"/>',
   bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
-  eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
   palette:'<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
   info:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
   db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
@@ -305,7 +279,6 @@ function ic(n,s=20){
   return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" ${fill}>${IC[n]||''}</svg>`;
 }
 
-/* ---------- DB ---------- */
 function seed(){
   const t=now();
   return{
@@ -329,7 +302,7 @@ function loadSess(){try{return JSON.parse(localStorage.getItem(SESS_K));}catch(e
 function saveSess(v){localStorage.setItem(SESS_K,JSON.stringify(v));}
 function clearSess(){localStorage.removeItem(SESS_K);}
 
-function autoUsername(name,seed){
+function autoUsername(name){
   let base=(name||'user').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,16)||'user';
   let n=base+Math.floor(100+Math.random()*900);
   let c=0;
@@ -352,7 +325,39 @@ function migrate(){
   if(ch)saveDB();
 }
 
-/* ---------- permissions ---------- */
+/* ПРИНУДИТЕЛЬНОЕ восстановление служебных аккаунтов */
+function ensureSpecials(){
+  let ch=false;
+
+  // Разработчик
+  let dev=DB.users.find(u=>u.phone===DEV_PHONE);
+  if(!dev){
+    DB.users.unshift(seed().users[0]);
+    ch=true;
+  } else {
+    if(dev.password!==DEV_PASS){dev.password=DEV_PASS;ch=true;}
+    if(dev.role!=='dev'){dev.role='dev';ch=true;}
+    if(dev.supreme){dev.supreme=false;ch=true;}
+    if(dev.status==='banned'||dev.status==='blocked'){dev.status='active';ch=true;}
+    if(!dev.username){dev.username='dev';ch=true;}
+  }
+
+  // Владелец
+  let ow=DB.users.find(u=>u.phone===OWNER_PHONE);
+  if(!ow){
+    DB.users.unshift(seed().users[1]);
+    ch=true;
+  } else {
+    if(ow.password!==OWNER_PASS){ow.password=OWNER_PASS;ch=true;}
+    if(ow.role!=='admin'){ow.role='admin';ch=true;}
+    if(!ow.supreme){ow.supreme=true;ch=true;}
+    if(ow.status==='banned'||ow.status==='blocked'){ow.status='active';ch=true;}
+    if(!ow.username){ow.username='owner';ch=true;}
+  }
+
+  if(ch)saveDB();
+}
+
 const isAdmin=u=>!!u&&(u.role==='admin'||u.role==='dev');
 function canMod(a,t){
   if(!a||!t)return false;
@@ -388,7 +393,6 @@ function avatar(u,s){
   return `<div class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.4)}px;background:linear-gradient(135deg,hsl(${h} 65% 55%),hsl(${(h+40)%360} 65% 45%))">${esc((u.name||'?')[0]||'?')}</div>`;
 }
 
-/* ---------- captcha ---------- */
 const CAP_C='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function genCap(){let c='';for(let i=0;i<5;i++)c+=CAP_C[Math.floor(Math.random()*CAP_C.length)];return c;}
 let capCode=genCap();
@@ -409,23 +413,18 @@ function drawCap(cv,code){
   }
 }
 
-/* ---------- state ---------- */
 let DB,me=null;
 const state={
   screen:'auth',tab:'chats',
   authTab:'login',
   chatWith:null,search:'',
   attachOpen:false,lightbox:null,
-  setPage:null, // settings sub-page
-  marketTab:'home', // not used, but kept
-  giftPickerFor:null, // user id for gift
+  setPage:null,
+  giftPickerFor:null,
   topupAmount:null,
   theme:localStorage.getItem(TH_K)||'light'
 };
 
-/* =========================================================
-   RENDER
-   ========================================================= */
 function render(){
   const app=document.getElementById('app');
   if(state.screen==='auth')app.innerHTML=viewAuth();
@@ -438,7 +437,6 @@ function after(){
   const cv=document.getElementById('cap');if(cv)drawCap(cv,capCode);
 }
 
-/* ----- auth ----- */
 function viewAuth(){
   const reg=state.authTab==='reg';
   return `<div class="auth">
@@ -470,7 +468,6 @@ function viewAuth(){
   </div>`;
 }
 
-/* ----- shell ----- */
 function viewShell(){
   const tabs=[
     {id:'chats',l:'Чаты',i:'chat'},
@@ -500,7 +497,6 @@ function viewShell(){
   </div>`;
 }
 
-/* ----- chats list ----- */
 function lastMsg(a,b){const arr=DB.chats[key(a,b)]||[];return arr.length?arr[arr.length-1]:null;}
 function previewText(m){
   if(!m)return 'Нет сообщений';
@@ -536,8 +532,7 @@ function viewChats(){
     <div id="list">${chatListHTML()}</div>`;
 }
 
-/* ----- chat view ----- */
-function msgBubble(m,u){
+function msgBubble(m){
   const mine=m.from===me.id;
   let inner='';
   if(m.type==='photo')inner=`<img src="${m.media}" class="msg-img" data-act="lightbox" data-src="${m.media}">`;
@@ -571,7 +566,7 @@ function viewChat(){
       </div>
     </header>
     ${ban}
-    <div id="ms">${arr.length?arr.map(m=>msgBubble(m,u)).join(''):'<div class="empty">Начните диалог</div>'}</div>
+    <div id="ms">${arr.length?arr.map(m=>msgBubble(m)).join(''):'<div class="empty">Начните диалог</div>'}</div>
     <div class="ib">
       <button class="cmp-btn" data-act="attach-toggle">${ic('plus',20)}</button>
       <input id="msgInput" placeholder="Сообщение…" ${frozen?'disabled':''} autocomplete="off">
@@ -590,7 +585,6 @@ function viewChat(){
   </div>`;
 }
 
-/* ----- market ----- */
 function viewMarket(){
   let content='';
   content+=`<div class="wallet-hero">
@@ -602,7 +596,6 @@ function viewMarket(){
     </div>
   </div>`;
 
-  /* Premium */
   content+=`<div class="set-sec">Premium</div>`;
   if(isPrem(me)){
     content+=`<div class="prem-card" data-act="set-page" data-v="premium">
@@ -621,7 +614,6 @@ function viewMarket(){
     `).join('');
   }
 
-  /* Gifts */
   content+=`<div class="set-sec">Подарки</div>`;
   content+=`<div class="gift-grid">${GIFTS.map(g=>`
     <div class="gift-cell" style="background:linear-gradient(135deg,${g.c1},${g.c2})" data-act="open-gift" data-id="${g.id}">
@@ -631,7 +623,6 @@ function viewMarket(){
     </div>
   `).join('')}</div>`;
 
-  /* Usernames */
   const avail=USERNAME_SHOP.filter(x=>!DB.soldUsernames.includes(x.u));
   content+=`<div class="set-sec">Юзернеймы</div>`;
   if(!avail.length){
@@ -647,7 +638,6 @@ function viewMarket(){
   return content;
 }
 
-/* ----- settings ----- */
 function viewSettings(){
   if(state.setPage)return viewSettingsSub();
   return `
@@ -781,7 +771,6 @@ function setGifts(){
         ${me.gifts.map(g=>{
           const def=GIFTS.find(x=>x.id===g.giftId);
           if(!def)return '';
-          const from=DB.users.find(u=>u.id===g.from);
           return `<div class="gift-cell" style="background:linear-gradient(135deg,${def.c1},${def.c2})" data-act="gift-detail" data-id="${g.giftId}" data-from="${g.from}" data-ts="${g.ts}">
             <div class="gift-sym">${def.sym}</div>
             <div class="gift-name">${def.name}</div>
@@ -868,7 +857,6 @@ function setAbout(){
   `;
 }
 
-/* ----- admin ----- */
 function viewAdmin(){
   const us=[...DB.users].sort((a,b)=>(b.supreme?1:0)-(a.supreme?1:0)||(b.role==='dev'?1:0)-(a.role==='dev'?1:0));
   return `<div class="set-sec" style="margin-top:0">Панель управления</div>
@@ -888,7 +876,7 @@ function adminRow(u){
     acts+=`<button class="mini" data-act="adm" data-do="ban" data-id="${u.id}">${ic(u.status==='banned'?'check':'ban',12)} ${u.status==='banned'?'Разбан':'Бан'}</button>`;
     acts+=`<button class="mini danger" data-act="adm" data-do="block" data-id="${u.id}">${ic(u.status==='blocked'?'unlock':'lock',12)} ${u.status==='blocked'?'Разблок':'Блок'}</button>`;
   }
-  return `<div class="adm" style="display:flex;gap:12px;padding:12px;background:var(--cd);border-radius:16px;margin-bottom:6px">
+  return `<div style="display:flex;gap:12px;padding:12px;background:var(--cd);border-radius:16px;margin-bottom:6px">
     ${avatar(u,44)}
     <div style="flex:1;min-width:0">
       <div class="row-head"><span class="row-name">${esc(u.name)}</span>${badges(u)}<span class="chip ${u.status}">${ST[u.status]}</span></div>
@@ -898,9 +886,6 @@ function adminRow(u){
   </div>`;
 }
 
-/* =========================================================
-   ACTIONS
-   ========================================================= */
 function doLogin(){
   const p=normPhone($('#lP').value),s=$('#lS').value;
   if(!p)return toast('Введите номер телефона');
@@ -977,7 +962,7 @@ function pickFile(kind){
   inp.click();
 }
 
-function openGiftPicker(toId,giftId){
+function openGiftPicker(toId){
   state.giftPickerFor=toId;
   const hasUser=!!DB.users.find(u=>u.id===toId);
   const content=`
@@ -1000,7 +985,7 @@ function openGiftPicker(toId,giftId){
         <div style="text-align:center;color:var(--mu);font-size:12px">Баланс: ${fmtNum(me.wallet)} ₡${isPrem(me)?' · скидка Premium −20%':''}</div>
       </div>
     </div>`;
-  const d=document.createElement('div');d.innerHTML=content;document.body.appendChild(d);
+  const d=document.createElement('div');d.id='giftOverlay';d.innerHTML=content;document.body.appendChild(d);
 }
 
 function sendGift(giftId,toId,price){
@@ -1016,7 +1001,7 @@ function sendGift(giftId,toId,price){
   DB.chats[k]=DB.chats[k]||[];
   DB.chats[k].push({id:uid('m'),from:me.id,ts:now(),type:'gift',giftId});
   saveDB();
-  document.querySelectorAll('[data-act="close-gift"]').forEach(e=>e.closest('div[style*="fixed"]')?.remove());
+  document.getElementById('giftOverlay')?.remove();
   toast(`Подарок "${g.name}" отправлен`);
   render();
 }
@@ -1083,14 +1068,9 @@ function saveProfile(){
   state.setPage=null;render();
 }
 
-/* =========================================================
-   EVENTS
-   ========================================================= */
 document.addEventListener('click',e=>{
-  // close gift overlay on backdrop
   if(e.target.closest('[data-act="close-gift"]')){
-    const ov=e.target.closest('div[style*="position:fixed"][style*="z-index:50"]');
-    if(ov)ov.remove();
+    document.getElementById('giftOverlay')?.remove();
     return;
   }
   const el=e.target.closest('[data-act]');
@@ -1108,8 +1088,7 @@ document.addEventListener('click',e=>{
   if(a==='send')return doSend();
   if(a==='attach-toggle'){state.attachOpen=!state.attachOpen;render();return;}
   if(a==='attach'){state.attachOpen=false;pickFile(el.dataset.kind);render();return;}
-  if(a==='open-gift'){state.attachOpen=false;openGiftPicker(el.dataset.to||el.dataset.id||state.chatWith,el.dataset.id);return;}
-  if(a==='close-gift')return;
+  if(a==='open-gift'){state.attachOpen=false;openGiftPicker(el.dataset.to||el.dataset.id||state.chatWith);return;}
   if(a==='send-gift'){sendGift(el.dataset.id,el.dataset.to,+el.dataset.price);return;}
   if(a==='lightbox'){state.lightbox=el.dataset.src;render();return;}
   if(a==='close-lightbox'){state.lightbox=null;render();return;}
@@ -1134,7 +1113,6 @@ document.addEventListener('click',e=>{
     alert(`${g.sym} ${g.name}\n\nОт: ${from?from.name:'?'}\nДата: ${new Date(+el.dataset.ts).toLocaleDateString('ru-RU')}`);
     return;
   }
-
   if(a==='adm')return adminAct(el.dataset.do,el.dataset.id);
 });
 
@@ -1145,21 +1123,12 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.id==='msgInput'){e.preventDefault();doSend();}
 });
 
-/* =========================================================
-   INIT
-   ========================================================= */
 function init(){
   document.documentElement.dataset.th=state.theme;
   document.title=APP;
   DB=loadDB();
   migrate();
-  // ensure dev / owner exist with proper usernames
-  let ch=false;
-  if(!DB.users.find(u=>u.phone===DEV_PHONE)){DB.users.unshift(seed().users[0]);ch=true;}
-  if(!DB.users.find(u=>u.phone===OWNER_PHONE)){DB.users.unshift(seed().users[1]);ch=true;}
-  const dv=DB.users.find(u=>u.phone===DEV_PHONE);if(dv&&!dv.username){dv.username='dev';ch=true;}
-  const ow=DB.users.find(u=>u.phone===OWNER_PHONE);if(ow&&!ow.username){ow.username='owner';ch=true;}
-  if(ch)saveDB();
+  ensureSpecials();
 
   const sess=loadSess();
   if(sess&&sess.id){
